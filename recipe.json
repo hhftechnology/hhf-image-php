@@ -1,0 +1,57 @@
+{
+  "slug": "php",
+  "variant": "default",
+  "target": "",
+  "source_image": "docker.io/library/php:8.6-cli-alpine@sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a",
+  "source_index_digest": "sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a",
+  "source_amd64_manifest": "sha256:416f0fe8b996b0057bd3a444e30c01b017db25ead6f976e737d19c1de394d2d6",
+  "source_revision": "2e2631b4be576f69de4b390f3d168a06580231cc",
+  "source_url": "https://github.com/docker-library/php",
+  "upstream_version": "8.6.1",
+  "license": "Official packaging MIT; php-src 8.6.1 root BSD-3-Clause at 0d720c4cbf659b2b50c996c7d0557752ff376815.",
+  "release_status": "HOLD: PHP bundled extension, Alpine package notices and source obligations.",
+  "platforms_defined": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "platforms_tested": [
+    "linux/amd64"
+  ],
+  "test": "tests/smoke.sh",
+  "image_tag": "hhf-factory-batch3/php:local-20261231",
+  "status": "LOCAL_SMOKE_PASS",
+  "source_arm64_manifest": "sha256:747710b872fa7ec74216e7c324f1f71480f4f4d5f6365d480742bd06215b4c18",
+  "source_artifact_type": "official OCI index (base-derived, no full distribution source rebuild)",
+  "source_archive_sha256": null,
+  "dependencies": [],
+  "recipe_implementation_license": "HHF independently authored recipe; owner-selected publication license pending",
+  "publication_approved": false,
+  "release_gates": [
+    "Native ARM64 absent",
+    "Exact digest security scan+SBOM+attestation absent",
+    "Complete source redistribution obligations and required notices/copyright unverified",
+    "Public and private registry collision/permissions final check absent",
+    "Owner publication approval absent"
+  ],
+  "policy_sources": [
+    "https://github.com/php/php-src/blob/0d720c4cbf659b2b50c996c7d0557752ff376815/LICENSE",
+    "https://busybox.net/license.html"
+  ],
+  "runtime_source_url": "https://github.com/php/php-src",
+  "runtime_source_revision": "0d720c4cbf659b2b50c996c7d0557752ff376815",
+  "tested_image_id": "sha256:0fdaee2c9f1dc90b22b66ee831c86f10ed141b41cbd09959ef4f2d489ba24249",
+  "tested_image_architecture": "amd64",
+  "tested_image_user": "1000:1000",
+  "tested_image_size_bytes": 49743989,
+  "native_build_exit": 0,
+  "native_smoke_exit": 0,
+  "evidence": "final-smoke.log",
+  "files_sha256": {
+    "Dockerfile": "217aa7852a780d7a6e29694f0b93959215839be4637c06cb05164b6474dad8d2",
+    "docs/licenses/packaging-LICENSE": "0a3ffdfc4f368b76ae1140b5fbe2f2f69ee76ee00a3024e8a09ca9b2e265186f",
+    "docs/licenses/runtime-LICENSE": "76000691f0de039d3080fe8226131f5c4bb29e8996c1de96b94823fad0499fbd",
+    "docs/package-provenance.json": "9f360503351aba4db1334572b8102dda8f680c1c5345771687a04d8f38aac383",
+    "hhf-security.ini": "435ed881266372fe5cf7db10d11e631af617e53d5496e34171d1ff114eb5d47a",
+    "tests/smoke.sh": "1c59fa57272607c6ac640b37c0455b34e08be0bbe0eac8bfc0010ee1502470ec"
+  }
+}
