@@ -8,13 +8,13 @@ Rootless PHP 8\.6\.1 CLI runtime derived from the official Alpine\-based OCI art
 **Source recipe only. No published HHF image is claimed by this documentation.**
 
 Test results below apply only to the reviewed recipe commit, not to a later build or release.
-Reviewed recipe: [`63707b6e2337cca71499c703cd701a57c53b71f2`](https://github.com/hhftechnology/hhf-image-php/tree/63707b6e2337cca71499c703cd701a57c53b71f2).
+Reviewed recipe: [`fc51161cd9377b643de4078e9779ca90e29a5154`](https://github.com/hhftechnology/hhf-image-php/tree/fc51161cd9377b643de4078e9779ca90e29a5154).
 
 ## Provenance and license
 
-- Official source: <https://github.com/php/php-src>
+- Upstream source repository: <https://github.com/php/php-src>
 - Source revision: `0d720c4cbf659b2b50c996c7d0557752ff376815`
-- Source digest: `sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a`
+- Base image OCI digest: `sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a`
 - Build foundation: official\-base\-derived
 - License and redistribution: HHF independently authored recipe; publication license selection pending\. Official packaging MIT; php\-src 8\.6\.1 root BSD\-3\-Clause at 0d720c4cbf659b2b50c996c7d0557752ff376815\. PHP extension and exact Alpine package source/notices pending\. Known Alpine vulnerability findings are separate release holds until exact image scan and remediation prove clearance\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,19 +27,27 @@ Reviewed recipe: [`63707b6e2337cca71499c703cd701a57c53b71f2`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-php-reviewed fc51161cd9377b643de4078e9779ca90e29a5154
+```
 
 **default:**
 
 ```sh
-docker build -f Dockerfile -t hhf-local/php:candidate .
-sh tests/smoke.sh hhf-local/php:candidate
+(
+  cd ../hhf-image-php-reviewed
+  docker build -f Dockerfile -t hhf-local/php:candidate .
+  sh tests/smoke.sh hhf-local/php:candidate
+)
 ```
 
 ## Verification evidence
 
-- **PASS** — Staged native AMD64 runtime smoke: Exact staged Dockerfile and smoke script passed locally on Linux AMD64: PHP 8\.6\.1, safe INI checks, SHA256 hash and JSON, UID:GID 1000:1000, read\-only root denial and writable /tmp\. Hosted acceptance pending\.
-- **PENDING** — Hosted native runtime and exact\-image security scan: No current hosted receipt yet; image publication remains held on licensing, native proof, strict scans, signing and registry gates\.
+- **PASS** — [Hosted exact native runtime smoke](https://github.com/hhftechnology/hhf-image-php/actions/runs/52935376531): Exact recipe fc51161cd9377b643de4078e9779ca90e29a5154, 31 December 2026; Both native runs verified PHP 8\.6\.1 CLI, rootless identity, read\-only root denial, writable /tmp, INI safety, SHA256 and JSON\.
+- **HOLD** — [Exact\-image security gate](https://github.com/hhftechnology/hhf-image-php/actions/runs/52935376531): Exact recipe fc51161cd9377b643de4078e9779ca90e29a5154, 31 December 2026; Both exact\-image scans failed high gate: AMD64 17 High/21 Medium; ARM64 18 High/21 Medium\. Eight unique High CVEs; Alpine secdb corroborates SQLite and BusyBox fixes for six, while CVE\-2026\-157324 and CVE\-2026\-120664 have no listed v3\.25 stable fix\.
+- **HOLD** — Source and release gate: No source archive checksum or independent source build is asserted; base OCI digest and exact source revision are provenance references\. Corresponding source, recipe licensing, notices and all publication gates remain unverified\.
 
 ## Runtime interface
 
